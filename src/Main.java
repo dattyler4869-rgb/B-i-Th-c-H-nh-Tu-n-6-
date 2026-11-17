@@ -1,106 +1,198 @@
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
+// Lop Sach cha
+class Sach {
+    protected String maSach;
+    protected int ngay, thang, nam;
+    protected double donGia;
+    protected int soLuong;
+    protected String nhaXuatBan;
+
+    public void nhap(Scanner sc) {
+        System.out.print("Ma sach: ");
+        maSach = sc.nextLine();
+
+        System.out.print("Ngay nhap: ");
+        ngay = Integer.parseInt(sc.nextLine());
+
+        System.out.print("Thang nhap: ");
+        thang = Integer.parseInt(sc.nextLine());
+
+        System.out.print("Nam nhap: ");
+        nam = Integer.parseInt(sc.nextLine());
+
+        System.out.print("Don gia: ");
+        donGia = Double.parseDouble(sc.nextLine());
+
+        System.out.print("So luong: ");
+        soLuong = Integer.parseInt(sc.nextLine());
+
+        System.out.print("Nha xuat ban: ");
+        nhaXuatBan = sc.nextLine();
+    }
+
+    public double thanhTien() {
+        return 0;
+    }
+
+    public void xuat() {
+        System.out.println("Ma sach: " + maSach);
+        System.out.println("Ngay nhap: " + ngay + "/" + thang + "/" + nam);
+        System.out.println("Don gia: " + donGia);
+        System.out.println("So luong: " + soLuong);
+        System.out.println("Nha xuat ban: " + nhaXuatBan);
+        System.out.println("Thanh tien: " + thanhTien());
+    }
+}
+
+// Sach giao khoa
+class SachGiaoKhoa extends Sach {
+    private String tinhTrang;
+
+    @Override
+    public void nhap(Scanner sc) {
+        super.nhap(sc);
+
+        System.out.print("Tinh trang (moi/cu): ");
+        tinhTrang = sc.nextLine();
+    }
+
+    @Override
+    public double thanhTien() {
+        if (tinhTrang.equalsIgnoreCase("moi")) {
+            return soLuong * donGia;
+        } else {
+            return soLuong * donGia * 0.5;
+        }
+    }
+
+    @Override
+    public void xuat() {
+        super.xuat();
+        System.out.println("Tinh trang: " + tinhTrang);
+    }
+}
+
+// Sach tham khao
+class SachThamKhao extends Sach {
+    private double thue;
+
+    @Override
+    public void nhap(Scanner sc) {
+        super.nhap(sc);
+
+        System.out.print("Thue: ");
+        thue = Double.parseDouble(sc.nextLine());
+    }
+
+    @Override
+    public double thanhTien() {
+        return soLuong * donGia + thue;
+    }
+
+    @Override
+    public void xuat() {
+        super.xuat();
+        System.out.println("Thue: " + thue);
+    }
+}
+
+// Chuong trinh chinh
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("===== QUAN LY THU VIEN SACH =====");
+        ArrayList<SachGiaoKhoa> dsGiaoKhoa = new ArrayList<>();
+        ArrayList<SachThamKhao> dsThamKhao = new ArrayList<>();
 
-        // BAI 1: NHAP N SACH
-        System.out.print("Nhap so luong sach: ");
-        int n = sc.nextInt();
-        sc.nextLine();
-
-        String[] maSach = new String[n];
-        String[] tenSach = new String[n];
-        int[] soLuong = new int[n];
-        double[] donGia = new double[n];
-
-        for (int i = 0; i < n; i++) {
-            System.out.println("\nNhap thong tin sach thu " + (i + 1));
-
-            System.out.print("Ma sach: ");
-            maSach[i] = sc.nextLine();
-
-            System.out.print("Ten sach: ");
-            tenSach[i] = sc.nextLine();
-
-            System.out.print("So luong: ");
-            soLuong[i] = sc.nextInt();
-
-            System.out.print("Don gia: ");
-            donGia[i] = sc.nextDouble();
-            sc.nextLine();
-        }
-
-        // BAI 3: MENU LAP DEN KHI THOAT
         int chon;
 
         do {
-            System.out.println("\n========== MENU ==========");
-            System.out.println("1. Hien thi danh sach sach");
-            System.out.println("2. Tinh tong so luong va gia tri sach");
-            System.out.println("3. Tim sach theo ma");
+            System.out.println("\n========== QUAN LY SACH THU VIEN ==========");
+            System.out.println("1. Nhap sach giao khoa");
+            System.out.println("2. Nhap sach tham khao");
+            System.out.println("3. Xuat danh sach sach");
+            System.out.println("4. Tong thanh tien tung loai sach");
+            System.out.println("5. Trung binh cong don gia sach tham khao");
+            System.out.println("6. Xuat sach giao khoa cua nha xuat ban X");
             System.out.println("0. Thoat");
             System.out.print("Nhap lua chon: ");
 
-            chon = sc.nextInt();
-            sc.nextLine();
+            chon = Integer.parseInt(sc.nextLine());
 
             switch (chon) {
                 case 1:
-                    System.out.println("\n===== DANH SACH SACH =====");
-
-                    for (int i = 0; i < n; i++) {
-                        System.out.println("\nMa sach: " + maSach[i]);
-                        System.out.println("Ten sach: " + tenSach[i]);
-                        System.out.println("So luong: " + soLuong[i]);
-                        System.out.println("Don gia: " + donGia[i]);
-                    }
+                    SachGiaoKhoa sgk = new SachGiaoKhoa();
+                    sgk.nhap(sc);
+                    dsGiaoKhoa.add(sgk);
                     break;
 
-                // BAI 2: TINH TONG SO LUONG VA GIA TRI
                 case 2:
-                    int tongSoLuong = 0;
-                    double tongGiaTri = 0;
-
-                    for (int i = 0; i < n; i++) {
-                        tongSoLuong += soLuong[i];
-                        tongGiaTri += soLuong[i] * donGia[i];
-                    }
-
-                    System.out.println("\nTong so luong sach: " + tongSoLuong);
-                    System.out.println("Tong gia tri sach: " + tongGiaTri);
+                    SachThamKhao stk = new SachThamKhao();
+                    stk.nhap(sc);
+                    dsThamKhao.add(stk);
                     break;
 
-                // BAI 4: TIM SACH THEO MA
                 case 3:
-                    System.out.print("Nhap ma sach can tim: ");
-                    String maCanTim = sc.nextLine();
-
-                    boolean timThay = false;
-
-                    for (int i = 0; i < n; i++) {
-                        if (maSach[i].equalsIgnoreCase(maCanTim)) {
-                            System.out.println("\nDa tim thay sach!");
-                            System.out.println("Ma sach: " + maSach[i]);
-                            System.out.println("Ten sach: " + tenSach[i]);
-                            System.out.println("So luong: " + soLuong[i]);
-                            System.out.println("Don gia: " + donGia[i]);
-
-                            timThay = true;
-                            break;
-                        }
+                    System.out.println("\n--- DANH SACH SACH GIAO KHOA ---");
+                    for (SachGiaoKhoa s : dsGiaoKhoa) {
+                        s.xuat();
+                        System.out.println("----------------");
                     }
 
-                    if (!timThay) {
-                        System.out.println("Khong tim thay sach!");
+                    System.out.println("\n--- DANH SACH SACH THAM KHAO ---");
+                    for (SachThamKhao s : dsThamKhao) {
+                        s.xuat();
+                        System.out.println("----------------");
+                    }
+                    break;
+
+                case 4:
+                    double tongSGK = 0;
+                    double tongSTK = 0;
+
+                    for (SachGiaoKhoa s : dsGiaoKhoa) {
+                        tongSGK += s.thanhTien();
+                    }
+
+                    for (SachThamKhao s : dsThamKhao) {
+                        tongSTK += s.thanhTien();
+                    }
+
+                    System.out.println("Tong tien sach giao khoa: " + tongSGK);
+                    System.out.println("Tong tien sach tham khao: " + tongSTK);
+                    break;
+
+                case 5:
+                    double tongGia = 0;
+
+                    for (SachThamKhao s : dsThamKhao) {
+                        tongGia += s.donGia;
+                    }
+
+                    if (dsThamKhao.size() > 0) {
+                        System.out.println("Trung binh cong don gia: "
+                                + tongGia / dsThamKhao.size());
+                    } else {
+                        System.out.println("Chua co sach tham khao!");
+                    }
+                    break;
+
+                case 6:
+                    System.out.println("\nSach giao khoa cua nha xuat ban X:");
+
+                    for (SachGiaoKhoa s : dsGiaoKhoa) {
+                        if (s.nhaXuatBan.equalsIgnoreCase("X")) {
+                            s.xuat();
+                            System.out.println("----------------");
+                        }
                     }
                     break;
 
                 case 0:
-                    System.out.println("Da thoat chuong trinh!");
+                    System.out.println("Ket thuc chuong trinh!");
                     break;
 
                 default:
