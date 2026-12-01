@@ -1,206 +1,116 @@
 
 import java.util.ArrayList;
-import java.util.Scanner;
 
-// Lop Sach cha
-class Sach {
-    protected String maSach;
-    protected int ngay, thang, nam;
-    protected double donGia;
-    protected int soLuong;
-    protected String nhaXuatBan;
+// Lop cha Shape
+abstract class Shape {
+    protected String color;
 
-    public void nhap(Scanner sc) {
-        System.out.print("Ma sach: ");
-        maSach = sc.nextLine();
-
-        System.out.print("Ngay nhap: ");
-        ngay = Integer.parseInt(sc.nextLine());
-
-        System.out.print("Thang nhap: ");
-        thang = Integer.parseInt(sc.nextLine());
-
-        System.out.print("Nam nhap: ");
-        nam = Integer.parseInt(sc.nextLine());
-
-        System.out.print("Don gia: ");
-        donGia = Double.parseDouble(sc.nextLine());
-
-        System.out.print("So luong: ");
-        soLuong = Integer.parseInt(sc.nextLine());
-
-        System.out.print("Nha xuat ban: ");
-        nhaXuatBan = sc.nextLine();
+    public Shape(String color) {
+        this.color = color;
     }
 
-    public double thanhTien() {
-        return 0;
+    public abstract double getArea();
+}
+
+// Lop Rectangle ke thua Shape
+class Rectangle extends Shape {
+    private int length;
+    private int width;
+
+    public Rectangle(String color, int length, int width) {
+        super(color);
+        this.length = length;
+        this.width = width;
     }
 
-    public void xuat() {
-        System.out.println("Ma sach: " + maSach);
-        System.out.println("Ngay nhap: " + ngay + "/" + thang + "/" + nam);
-        System.out.println("Don gia: " + donGia);
-        System.out.println("So luong: " + soLuong);
-        System.out.println("Nha xuat ban: " + nhaXuatBan);
-        System.out.println("Thanh tien: " + thanhTien());
+    @Override
+    public double getArea() {
+        return length * width;
     }
 }
 
-// Sach giao khoa
-class SachGiaoKhoa extends Sach {
-    private String tinhTrang;
+// Lop Triangle ke thua Shape
+class Triangle extends Shape {
+    private int base;
+    private int height;
 
-    @Override
-    public void nhap(Scanner sc) {
-        super.nhap(sc);
-
-        System.out.print("Tinh trang (moi/cu): ");
-        tinhTrang = sc.nextLine();
+    public Triangle(String color, int base, int height) {
+        super(color);
+        this.base = base;
+        this.height = height;
     }
 
     @Override
-    public double thanhTien() {
-        if (tinhTrang.equalsIgnoreCase("moi")) {
-            return soLuong * donGia;
-        } else {
-            return soLuong * donGia * 0.5;
+    public double getArea() {
+        return (double) base * height / 2;
+    }
+}
+
+// Lop quan ly danh sach hinh
+class ShapeManager {
+    private ArrayList<Shape> shapes = new ArrayList<>();
+
+    // Them hinh vao danh sach
+    public void addShape(Shape s) {
+        shapes.add(s);
+    }
+
+    // Hien thi thong tin tat ca cac hinh
+    public void displayAll() {
+        if (shapes.isEmpty()) {
+            System.out.println("Danh sach hinh dang rong!");
+            return;
+        }
+
+        for (Shape s : shapes) {
+            System.out.println("Loai hinh: "
+                    + s.getClass().getSimpleName());
+            System.out.println("Mau sac: " + s.color);
+            System.out.println("Dien tich: " + s.getArea());
+            System.out.println("------------------------");
         }
     }
 
-    @Override
-    public void xuat() {
-        super.xuat();
-        System.out.println("Tinh trang: " + tinhTrang);
+    // Tinh tong dien tich cac hinh
+    public double calculateTotalArea() {
+        double total = 0;
+
+        for (Shape s : shapes) {
+            total += s.getArea();
+        }
+
+        return total;
     }
 }
 
-// Sach tham khao
-class SachThamKhao extends Sach {
-    private double thue;
-
-    @Override
-    public void nhap(Scanner sc) {
-        super.nhap(sc);
-
-        System.out.print("Thue: ");
-        thue = Double.parseDouble(sc.nextLine());
-    }
-
-    @Override
-    public double thanhTien() {
-        return soLuong * donGia + thue;
-    }
-
-    @Override
-    public void xuat() {
-        super.xuat();
-        System.out.println("Thue: " + thue);
-    }
-}
-
-// Chuong trinh chinh
+// Lop Main
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
 
-        ArrayList<SachGiaoKhoa> dsGiaoKhoa = new ArrayList<>();
-        ArrayList<SachThamKhao> dsThamKhao = new ArrayList<>();
+        // Tao doi tuong quan ly
+        ShapeManager manager = new ShapeManager();
 
-        int chon;
+        // Tao cac doi tuong Rectangle
+        Rectangle r1 = new Rectangle("Do", 10, 5);
+        Rectangle r2 = new Rectangle("Xanh", 8, 4);
 
-        do {
-            System.out.println("\n========== QUAN LY SACH THU VIEN ==========");
-            System.out.println("1. Nhap sach giao khoa");
-            System.out.println("2. Nhap sach tham khao");
-            System.out.println("3. Xuat danh sach sach");
-            System.out.println("4. Tong thanh tien tung loai sach");
-            System.out.println("5. Trung binh cong don gia sach tham khao");
-            System.out.println("6. Xuat sach giao khoa cua nha xuat ban X");
-            System.out.println("0. Thoat");
-            System.out.print("Nhap lua chon: ");
+        // Tao cac doi tuong Triangle
+        Triangle t1 = new Triangle("La", 6, 4);
+        Triangle t2 = new Triangle("Vang", 10, 5);
 
-            chon = Integer.parseInt(sc.nextLine());
+        // Them cac hinh vao danh sach
+        manager.addShape(r1);
+        manager.addShape(r2);
+        manager.addShape(t1);
+        manager.addShape(t2);
 
-            switch (chon) {
-                case 1:
-                    SachGiaoKhoa sgk = new SachGiaoKhoa();
-                    sgk.nhap(sc);
-                    dsGiaoKhoa.add(sgk);
-                    break;
+        // Hien thi danh sach hinh
+        System.out.println("===== DANH SACH CAC HINH =====");
+        manager.displayAll();
 
-                case 2:
-                    SachThamKhao stk = new SachThamKhao();
-                    stk.nhap(sc);
-                    dsThamKhao.add(stk);
-                    break;
-
-                case 3:
-                    System.out.println("\n--- DANH SACH SACH GIAO KHOA ---");
-                    for (SachGiaoKhoa s : dsGiaoKhoa) {
-                        s.xuat();
-                        System.out.println("----------------");
-                    }
-
-                    System.out.println("\n--- DANH SACH SACH THAM KHAO ---");
-                    for (SachThamKhao s : dsThamKhao) {
-                        s.xuat();
-                        System.out.println("----------------");
-                    }
-                    break;
-
-                case 4:
-                    double tongSGK = 0;
-                    double tongSTK = 0;
-
-                    for (SachGiaoKhoa s : dsGiaoKhoa) {
-                        tongSGK += s.thanhTien();
-                    }
-
-                    for (SachThamKhao s : dsThamKhao) {
-                        tongSTK += s.thanhTien();
-                    }
-
-                    System.out.println("Tong tien sach giao khoa: " + tongSGK);
-                    System.out.println("Tong tien sach tham khao: " + tongSTK);
-                    break;
-
-                case 5:
-                    double tongGia = 0;
-
-                    for (SachThamKhao s : dsThamKhao) {
-                        tongGia += s.donGia;
-                    }
-
-                    if (dsThamKhao.size() > 0) {
-                        System.out.println("Trung binh cong don gia: "
-                                + tongGia / dsThamKhao.size());
-                    } else {
-                        System.out.println("Chua co sach tham khao!");
-                    }
-                    break;
-
-                case 6:
-                    System.out.println("\nSach giao khoa cua nha xuat ban X:");
-
-                    for (SachGiaoKhoa s : dsGiaoKhoa) {
-                        if (s.nhaXuatBan.equalsIgnoreCase("X")) {
-                            s.xuat();
-                            System.out.println("----------------");
-                        }
-                    }
-                    break;
-
-                case 0:
-                    System.out.println("Ket thuc chuong trinh!");
-                    break;
-
-                default:
-                    System.out.println("Lua chon khong hop le!");
-            }
-
-        } while (chon != 0);
-
-        sc.close();
+        // Tinh tong dien tich
+        System.out.println("===== TONG DIEN TICH =====");
+        System.out.println("Tong dien tich cac hinh: "
+                + manager.calculateTotalArea());
     }
 }
